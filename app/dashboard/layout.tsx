@@ -1,18 +1,23 @@
-import { createClient } from '@/lib/supabase-server'
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
-export default async function DashboardLayout({
+export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  // For local testing without Supabase, we skip auth check
+  // When you add Supabase credentials, uncomment the auth logic
+  
+  /*
+  import { createClient } from '@/lib/supabase-server'
+  import { redirect } from 'next/navigation'
+  
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
+  */
 
-  if (!user) {
-    redirect('/login')
-  }
+  const userEmail = "demo@example.com" // Mock user for local testing
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
@@ -40,7 +45,7 @@ export default async function DashboardLayout({
           </Link>
         </nav>
         <div className="mt-auto pt-8 border-t border-cafe-border mt-8">
-          <p className="text-cafe-muted text-xs truncate">{user.email}</p>
+          <p className="text-cafe-muted text-xs truncate">{userEmail}</p>
         </div>
       </aside>
 
