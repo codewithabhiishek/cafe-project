@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cafe-bg: #FAF7F2;
+  --color-cafe-card: #FFFFFF;
+  --color-cafe-text: #3D2C1E;
+  --color-cafe-muted: #8B7355;
+  --color-cafe-accent: #D4A574;
+  --color-cafe-btn: #4A3728;
+  --color-cafe-chip-bg: #F5EDE0;
+  --color-cafe-chip-active: #E89B7B;
+  --color-cafe-border: #E8DFD3;
+  --color-cafe-success: #7BA05B;
+
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    background: linear-gradient(135deg, var(--color-cafe-bg) 0%, var(--color-cafe-chip-bg) 100%);
+    color: var(--color-cafe-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+  }
+}
