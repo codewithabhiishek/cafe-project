@@ -1,59 +1,57 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 interface Keyword {
   id: string
   text: string
+  icon: string
 }
 
 interface KeywordChipsProps {
   keywords: Keyword[]
-  visible: boolean
   onSelectionChange: (selected: string[]) => void
 }
 
-export default function KeywordChips({ keywords, visible, onSelectionChange }: KeywordChipsProps) {
+export default function KeywordChips({ keywords, onSelectionChange }: KeywordChipsProps) {
   const [selected, setSelected] = useState<string[]>([])
-  const [animated, setAnimated] = useState(false)
 
-  useEffect(() => {
-    if (visible && !animated) {
-      setAnimated(true)
-    }
-  }, [visible, animated])
-
-  const toggleChip = (text: string) => {
-    const updated = selected.includes(text)
+  const toggle = (text: string) => {
+    const next = selected.includes(text)
       ? selected.filter((k) => k !== text)
       : [...selected, text]
-    setSelected(updated)
-    onSelectionChange(updated)
+    setSelected(next)
+    onSelectionChange(next)
   }
 
-  if (!visible) return null
-
   return (
-    <div className="flex flex-wrap justify-center gap-2.5 mb-6">
-      {keywords.map((keyword, index) => {
-        const isSelected = selected.includes(keyword.text)
+    <div className="flex flex-wrap justify-center gap-2">
+      {keywords.map((kw, i) => {
+        const isOn = selected.includes(kw.text)
         return (
           <button
-            key={keyword.id}
+            key={kw.id}
             type="button"
-            onClick={() => toggleChip(keyword.text)}
+            onClick={() => toggle(kw.text)}
+            aria-pressed={isOn}
             className={`
-              px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300
-              border-2 select-none -webkit-tap-highlight-color-transparent
-              ${animated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}
-              ${isSelected
-                ? 'bg-cafe-chip-active text-white border-cafe-chip-active shadow-[0_4px_12px_rgba(232,155,123,0.3)] scale-105'
-                : 'bg-cafe-chip-bg text-cafe-text border-transparent hover:border-cafe-chip-active/40'
+              chip-enter
+              flex items-center gap-1.5
+              px-3.5 py-2 rounded-full
+              text-[13px] font-semibold
+              border select-none
+              transition-all duration-200
+              ${isOn
+                ? 'bg-cafe-chip-active text-white border-cafe-chip-active shadow-[0_4px_14px_rgba(232,155,123,0.35)] scale-105'
+                : 'bg-cafe-chip-bg text-cafe-text border-cafe-border hover:border-cafe-chip-active/60 hover:scale-105 hover:shadow-sm'
               }
             `}
-            style={{ animationDelay: `${index * 100}ms` }}
+            style={{
+              animationDelay: `${i * 45}ms`,
+            }}
           >
-            {keyword.text}
+            <span aria-hidden="true">{kw.icon}</span>
+            {kw.text}
           </button>
         )
       })}

@@ -18,7 +18,7 @@
 
 @layer base {
   body {
-    background: linear-gradient(135deg, var(--color-cafe-bg) 0%, var(--color-cafe-chip-bg) 100%);
+    background: #FAF7F2;
     color: var(--color-cafe-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -28,4 +28,256 @@
   h1, h2, h3 {
     font-family: var(--font-serif);
   }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   VIEW TRANSITIONS
+   Powers the seamless step-to-step card morph
+══════════════════════════════════════════════ */
+
+/* The card itself slides and cross-fades between steps */
+::view-transition-old(review-card) {
+  animation: vtCardOut 0.22s ease-in both;
+}
+
+::view-transition-new(review-card) {
+  animation: vtCardIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vtCardOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-10px) scale(0.97); }
+}
+
+@keyframes vtCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Root cross-fade — makes everything else gently blend */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════════ */
+
+/* Card entrance — spring up from below */
+@keyframes cardEntrance {
+  0%   { opacity: 0; transform: translateY(28px) scale(0.96); }
+  65%  { opacity: 1; transform: translateY(-3px) scale(1.004); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Section fade-up (staggered inside card) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Star pop spring */
+@keyframes starPop {
+  0%   { opacity: 0; transform: scale(0.2) rotate(-20deg); }
+  55%  { transform: scale(1.35) rotate(6deg); }
+  75%  { transform: scale(0.93) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Star ripple burst on click */
+@keyframes rippleStar {
+  0%   { transform: scale(0.5); opacity: 0.7; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+/* Floating emoji */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* Chip stagger entrance */
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* AI typing dots */
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Review text reveal */
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Success check draw */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 28; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Bounce in (success emoji / icon) */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  50%  { transform: scale(1.18) rotate(5deg); }
+  70%  { transform: scale(0.95) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Dashboard bar grow (transform-origin: bottom) */
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* Dashboard card slide-up */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════
+   COMPONENT STYLES
+══════════════════════════════════════════════ */
+
+/* ── Primary button ── */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: #4A3728;
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 22px rgba(74, 55, 40, 0.3),
+    0 2px 6px rgba(74, 55, 40, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+
+/* Shimmer sweep on hover */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,0.13) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-position: -250% center;
+  transition: background-position 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  background-position: 250% center;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(74, 55, 40, 0.36),
+    0 4px 10px rgba(74, 55, 40, 0.18),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.btn-primary:active {
+  transform: scale(0.972) translateY(0);
+  box-shadow:
+    0 4px 14px rgba(74, 55, 40, 0.22),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  transition-duration: 0.08s;
+}
+
+/* ── Ghost button ── */
+.btn-ghost {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  background: transparent;
+  border: 2px solid #E8DFD3;
+  border-radius: 16px;
+  color: #4A3728;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.14s ease;
+}
+
+.btn-ghost:hover {
+  border-color: #D4A574;
+  color: #C8934A;
+  background: rgba(212, 165, 116, 0.06);
+}
+
+.btn-ghost:active {
+  transform: scale(0.975);
+  transition-duration: 0.06s;
+}
+
+/* ── Textarea ── */
+.textarea-field {
+  width: 100%;
+  background: #FAF7F2;
+  border: 2px solid #E8DFD3;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  color: #3D2C1E;
+  resize: none;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  line-height: 1.6;
+}
+
+.textarea-field:focus {
+  border-color: #D4A574;
+  box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.14);
+}
+
+.textarea-field::placeholder {
+  color: #C4B09A;
+}
+
+/* ── Keyword chips ── */
+.chip-enter {
+  animation: chipIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Dashboard bar ── */
+.bar-chart-bar {
+  transform-origin: bottom;
+  animation: barGrow 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
